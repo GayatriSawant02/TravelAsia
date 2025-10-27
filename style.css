@@ -1,0 +1,53 @@
+
+        /* Set font to Inter and apply smooth scrolling */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f7f7f7;
+        }
+
+        /* Custom styling for the line vector simulation (Yellow line under headings) */
+        .section-title h2 {
+            position: relative;
+            padding-bottom: 0.5rem; /* Space for the line */
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%; /* Center the line */
+            transform: translateX(-50%); /* Center the line */
+            width: 4rem; /* Width of the yellow line */
+            height: 4px; /* Thickness of the yellow line */
+            background-color: #FBBF24; /* Tailwind yellow-400 equivalent */
+            border-radius: 9999px; /* Rounded ends */
+        }
+        /* Override for left-aligned section titles */
+        .section-title.left h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        /* Custom scrollbar for horizontal sections (Popular Tours) */
+        .horizontal-scroll {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+            scroll-snap-type: x mandatory;
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+        .scroll-card {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+
+        /* Hero section background */
+        .hero-bg {
+            background-image: url('/images/home_bg.jpeg');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+        }
+        
